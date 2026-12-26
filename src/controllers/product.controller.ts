@@ -17,7 +17,7 @@ export class ProductController {
       const file = req.file;
 
       // get product details
-      const product = createProductDTO.parse(req.body);
+      const product = req.body as CreateProductDTO
 
       // validate the user
       if (!userRequest) {
@@ -39,6 +39,7 @@ export class ProductController {
         });
       }
 
+    //   create product
       let filePath;
 
 if (file) {
